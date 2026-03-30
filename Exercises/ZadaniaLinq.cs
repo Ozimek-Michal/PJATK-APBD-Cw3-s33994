@@ -60,7 +60,8 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie04_PierwszyPrzedmiotAnalityczny()
     {
-        throw Niezaimplementowano(nameof(Zadanie04_PierwszyPrzedmiotAnalityczny));
+        return DaneUczelni.Przedmioty.Where(p => p.Kategoria == "Analytics").Select(p => $"{p.Nazwa} {p.DataStartu}")
+            .Take(1);
     }
 
     /// <summary>
@@ -78,6 +79,24 @@ public sealed class ZadaniaLinq
     public IEnumerable<string> Zadanie05_CzyIstniejeNieaktywneZapisanie()
     {
         throw Niezaimplementowano(nameof(Zadanie05_CzyIstniejeNieaktywneZapisanie));
+    }
+
+    /// <summary>
+    /// Wyzwanie:
+    /// Znajdź studentów, którzy mają więcej niż jeden aktywny zapis.
+    /// Zwróć pełne imię i nazwisko oraz liczbę aktywnych przedmiotów.
+    ///
+    /// SQL:
+    /// SELECT s.Imie, s.Nazwisko, COUNT(*)
+    /// FROM Studenci s
+    /// JOIN Zapisy z ON s.Id = z.StudentId
+    /// WHERE z.CzyAktywny = 1
+    /// GROUP BY s.Imie, s.Nazwisko
+    /// HAVING COUNT(*) > 1;
+    /// </summary>
+    public IEnumerable<string> Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem()
+    {
+        throw Niezaimplementowano(nameof(Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem));
     }
 
     /// <summary>
@@ -248,24 +267,6 @@ public sealed class ZadaniaLinq
     public IEnumerable<string> Zadanie16_NajwyzszaOcenaKazdegoStudenta()
     {
         throw Niezaimplementowano(nameof(Zadanie16_NajwyzszaOcenaKazdegoStudenta));
-    }
-
-    /// <summary>
-    /// Wyzwanie:
-    /// Znajdź studentów, którzy mają więcej niż jeden aktywny zapis.
-    /// Zwróć pełne imię i nazwisko oraz liczbę aktywnych przedmiotów.
-    ///
-    /// SQL:
-    /// SELECT s.Imie, s.Nazwisko, COUNT(*)
-    /// FROM Studenci s
-    /// JOIN Zapisy z ON s.Id = z.StudentId
-    /// WHERE z.CzyAktywny = 1
-    /// GROUP BY s.Imie, s.Nazwisko
-    /// HAVING COUNT(*) > 1;
-    /// </summary>
-    public IEnumerable<string> Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem()
-    {
-        throw Niezaimplementowano(nameof(Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem));
     }
 
     /// <summary>
