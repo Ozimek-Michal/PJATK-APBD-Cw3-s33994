@@ -45,7 +45,7 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie03_StudenciPosortowani()
     {
-        return DaneUczelni.Studenci.OrderByDescending(s => s.Nazwisko).ThenBy(s => s.Imie).Select(s => $"{s.NumerIndeksu} {s.Imie} {s.Nazwisko}");
+        return DaneUczelni.Studenci.OrderBy(s => s.Nazwisko).ThenBy(s => s.Imie).Select(s => $"{s.NumerIndeksu} {s.Imie} {s.Nazwisko}");
     }
 
     /// <summary>
@@ -60,7 +60,7 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie04_PierwszyPrzedmiotAnalityczny()
     {
-        return DaneUczelni.Przedmioty.Where(p => p.Kategoria == "Analytics").Select(p => $"{p.Nazwa} {p.DataStartu}")
+        return DaneUczelni.Przedmioty.Where(p => p.Kategoria == "Analytics").Select(p => $"{p.Nazwa} {p.DataStartu}").DefaultIfEmpty("Brak przedmiotu w tej kategorii")
             .Take(1);
     }
 
@@ -96,7 +96,7 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem()
     {
-        return DaneUczelni.Studenci.Join(DaneUczelni.Zapisy, student => student.Id, zapis => zapis.Id,
+        return DaneUczelni.Studenci.Join(DaneUczelni.Zapisy, student => student.Id, zapis => zapis.StudentId,
                 (student, zapis) => new
                 {
                     student, zapis
@@ -162,7 +162,7 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie09_TrzyNajnowszeZapisy()
     {
-        return DaneUczelni.Zapisy.OrderBy(zapis => zapis.DataZapisu)
+        return DaneUczelni.Zapisy.OrderByDescending(zapis => zapis.DataZapisu)
             .Select(zapis => $"{zapis.DataZapisu} {zapis.StudentId} {zapis.PrzedmiotId}").Take(3);
     }
 
@@ -288,8 +288,11 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie16_NajwyzszaOcenaKazdegoStudenta()
     {
-        return DaneUczelni.Studenci.Join(DaneUczelni.Zapisy, student => student.Id, zapis => zapis.StudentId, (student, zapis) => new {student.Imie, student.Nazwisko, zapis.OcenaKoncowa}).
-            GroupBy(g => new {g.Imie, g.Nazwisko}).Select(g => $"{g.Key} - {g.Max(z => z.OcenaKoncowa)}");
+        return DaneUczelni.Studenci
+            .Join(DaneUczelni.Zapisy, student => student.Id, zapis => zapis.StudentId,
+                (student, zapis) => new { student.Imie, student.Nazwisko, zapis.OcenaKoncowa })
+            .GroupBy(g => new { g.Imie, g.Nazwisko })
+            .Select(g => $"{g.Key.Imie} {g.Key.Nazwisko} - {g.Max(z => z.OcenaKoncowa)}");
     }
 
     /// <summary>
