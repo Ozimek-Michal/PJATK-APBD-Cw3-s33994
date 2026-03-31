@@ -141,8 +141,7 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie08_UnikalneMiastaStudentow()
     {
-        return DaneUczelni.Studenci.DistinctBy(student => student.Miasto).OrderBy(student => student.Miasto)
-            .Select(student => student.Miasto);
+        return DaneUczelni.Studenci.DistinctBy(student => student.Miasto).OrderBy(student => student.Miasto).Select(student => student.Miasto);
     }
 
     /// <summary>
@@ -157,7 +156,8 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie09_TrzyNajnowszeZapisy()
     {
-        throw Niezaimplementowano(nameof(Zadanie09_TrzyNajnowszeZapisy));
+        return DaneUczelni.Zapisy.OrderBy(zapis => zapis.DataZapisu)
+            .Select(zapis => $"{zapis.DataZapisu} {zapis.StudentId} {zapis.PrzedmiotId}").Take(3);
     }
 
     /// <summary>
