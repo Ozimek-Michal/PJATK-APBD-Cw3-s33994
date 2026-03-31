@@ -96,7 +96,13 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem));
+        return DaneUczelni.Studenci.Join(DaneUczelni.Zapisy, student => student.Id, zapis => zapis.Id,
+                (student, zapis) => new
+                {
+                    student, zapis
+                }).Where(z => z.zapis.CzyAktywny).GroupBy(s => new { s.student.Imie, s.student.Nazwisko })
+            .Where(g => g.Count() > 1).Select(s => $"{s.Key.Imie} {s.Key.Nazwisko}: {s.Count()}")
+            .OrderBy(s => s);
     }
 
     /// <summary>
