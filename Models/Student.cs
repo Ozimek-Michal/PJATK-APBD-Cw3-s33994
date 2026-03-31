@@ -1,6 +1,6 @@
 namespace LinqConsoleLab.PL.Models;
 
-public sealed class Student
+public sealed class gStudent
 {
     public int Id { get; set; }
 

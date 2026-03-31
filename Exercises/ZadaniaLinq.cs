@@ -141,7 +141,8 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie08_UnikalneMiastaStudentow()
     {
-        throw Niezaimplementowano(nameof(Zadanie08_UnikalneMiastaStudentow));
+        return DaneUczelni.Studenci.DistinctBy(student => student.Miasto).OrderBy(student => student.Miasto)
+            .Select(student => student.Miasto);
     }
 
     /// <summary>
