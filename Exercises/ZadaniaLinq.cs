@@ -282,7 +282,8 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie16_NajwyzszaOcenaKazdegoStudenta()
     {
-        throw Niezaimplementowano(nameof(Zadanie16_NajwyzszaOcenaKazdegoStudenta));
+        return DaneUczelni.Studenci.Join(DaneUczelni.Zapisy, student => student.Id, zapis => zapis.StudentId, (student, zapis) => new {student.Imie, student.Nazwisko, zapis.OcenaKoncowa}).
+            GroupBy(g => new {g.Imie, g.Nazwisko}).Select(g => $"{g.Key} - {g.Max(z => z.OcenaKoncowa)}");
     }
 
     /// <summary>
