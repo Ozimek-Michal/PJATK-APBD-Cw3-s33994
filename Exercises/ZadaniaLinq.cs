@@ -310,7 +310,26 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach));
+        return DaneUczelni.Prowadzacy.GroupJoin(DaneUczelni.Przedmioty, prowadzacy => prowadzacy.Id,
+                przedmiot => przedmiot.ProwadzacyId,
+                (prowadzacy, przed) => new { prowadzacy, przed })
+            .SelectMany(arg => arg.przed.DefaultIfEmpty(), (arg1, przedmiot) => new
+            {
+                arg1, przedmiot
+            }).GroupJoin(
+                DaneUczelni.Zapisy, arg => arg.przedmiot?.Id, zapis => zapis.PrzedmiotId, (arg1, zapis) => new
+                    {
+                        arg1.arg1.prowadzacy, zapis
+                    }).SelectMany(arg => arg.zapis.DefaultIfEmpty(),
+                (arg1, zapis) => new
+                {
+                    arg1.prowadzacy, zapis?.OcenaKoncowa
+                })
+            .Where(zapis => zapis.OcenaKoncowa is not null).GroupBy(prowadzacy => new
+            {
+                prowadzacy.prowadzacy.Imie,
+                prowadzacy.prowadzacy.Nazwisko
+            }).Select(arg => $"{arg.Key.Imie} {arg.Key.Nazwisko} {arg.Average(zapis => zapis.OcenaKoncowa)}");
     }
 
     /// <summary>
