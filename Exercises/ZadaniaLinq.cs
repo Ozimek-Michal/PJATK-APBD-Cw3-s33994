@@ -246,7 +246,9 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie14_SredniaOcenaNaPrzedmiot()
     {
-        throw Niezaimplementowano(nameof(Zadanie14_SredniaOcenaNaPrzedmiot));
+        return DaneUczelni.Zapisy.Where(zapis =>zapis.OcenaKoncowa is not null).Join(DaneUczelni.Przedmioty, zapis =>zapis.PrzedmiotId,  przedmiot => przedmiot.Id, (z, przedmiot) => new 
+                {przedmiot.Nazwa, z.OcenaKoncowa}).
+            GroupBy(nazwa => nazwa).Select(g => $"{g.Key} - {g.Average(z => z.OcenaKoncowa)}");
     }
 
     /// <summary>
