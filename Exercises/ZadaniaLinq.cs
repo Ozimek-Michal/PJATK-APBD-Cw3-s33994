@@ -173,7 +173,8 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie10_DrugaStronaPrzedmiotow()
     {
-        throw Niezaimplementowano(nameof(Zadanie10_DrugaStronaPrzedmiotow));
+        var pageSize = 2;
+        return DaneUczelni.Przedmioty.OrderBy(przedmiot => przedmiot.Nazwa).Select(przedmiot => $"{przedmiot.Nazwa} {przedmiot.Kategoria}").Skip(pageSize).Take(pageSize);
     }
 
     /// <summary>
