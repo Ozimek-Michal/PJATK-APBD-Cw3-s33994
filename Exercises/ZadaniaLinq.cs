@@ -207,7 +207,11 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie12_ParyStudentPrzedmiot()
     {
-        throw Niezaimplementowano(nameof(Zadanie12_ParyStudentPrzedmiot));
+        return DaneUczelni.Zapisy
+            .Join(DaneUczelni.Studenci, zapis => zapis.StudentId, student => student.Id,
+                (zapis, student) => new { zapis, student }).Join(DaneUczelni.Przedmioty, arg => arg.zapis.PrzedmiotId,
+                przedmiot => przedmiot.Id, (arg1, przedmiot) =>
+                    $"{arg1.student.Imie} {arg1.student.Nazwisko} {przedmiot.Nazwa}");
     }
 
     /// <summary>
