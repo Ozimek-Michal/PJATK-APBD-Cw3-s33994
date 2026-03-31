@@ -289,7 +289,10 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie02_PrzedmiotyStartujaceWKwietniuBezOcenKoncowych()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie02_PrzedmiotyStartujaceWKwietniuBezOcenKoncowych));
+        return DaneUczelni.Przedmioty.Where(przedmiot => przedmiot.DataStartu is { Month: 4, Year: 2026 })
+            .Join(DaneUczelni.Zapisy, przedmiot => przedmiot.Id, zapis => zapis.PrzedmiotId,
+                (przedmiot, zapis) => new { przedmiot.Nazwa, zapis.OcenaKoncowa }).GroupBy(zapi => zapi.Nazwa)
+            .Where(g => g.All(zapis => zapis.OcenaKoncowa == null)).Select(p => p.Key);
     }
 
     /// <summary>
