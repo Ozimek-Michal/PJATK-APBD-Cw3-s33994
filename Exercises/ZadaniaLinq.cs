@@ -111,7 +111,9 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie06_CzyWszyscyProwadzacyMajaKatedre()
     {
-        throw Niezaimplementowano(nameof(Zadanie06_CzyWszyscyProwadzacyMajaKatedre));
+        return DaneUczelni.Prowadzacy.Count(g => g.Katedra != null) == DaneUczelni.Prowadzacy.Count()
+            ? new List<string> { "Wszyscy maja przypisana katedre" }
+            : new List<string> { "Nie wszyscy" };
     }
 
     /// <summary>
